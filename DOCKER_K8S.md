@@ -21,7 +21,14 @@ open http://localhost:3000
 docker build -t kky-board-web:1.0 .
 # minikube: minikube image load kky-board-web:1.0 / 원격 클러스터: push 후 image 수정
 
-kubectl apply -f k8s/          # 백엔드 레포의 k8s/ 를 먼저 적용
+kubectl apply -k k8s/          # 백엔드 레포의 k8s/ 를 먼저 적용
 kubectl -n kky-board get pods
 open http://localhost:30080    # Docker Desktop 기준, 그 외엔 노드IP:30080
 ```
+
+## AWS EKS + Gateway API
+백엔드 레포의 `aws/create-cluster.sh`와 `k8s/eks/deploy.sh`를 먼저 실행한 뒤:
+```bash
+./k8s/eks/deploy.sh          # 프론트 ECR 푸시 + 배포, 마지막에 접속 주소 출력
+```
+`/` 요청은 이 레포의 HTTPRoute가, `/api` 요청은 백엔드 레포의 HTTPRoute가 처리합니다.

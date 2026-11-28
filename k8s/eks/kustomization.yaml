@@ -1,0 +1,29 @@
+# AWS EKS용: 로컬 설정 + ECR 이미지 + Gateway 라우트 (deploy.sh로 적용)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ..
+  - httproute.yaml
+  - targetgroupconfig.yaml
+images:
+  - name: kky-board-web
+    newName: REGISTRY/kky-board-web
+    newTag: "1.0"
+patches:
+  - target:
+      kind: Deployment
+      name: kky-board-web
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
+  # EKS에선 Gateway(ALB)가 입구라 NodePort 불필요
+  - target:
+      kind: Service
+      name: kky-board-web
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
+      - op: remove
+        path: /spec/ports/0/nodePort
