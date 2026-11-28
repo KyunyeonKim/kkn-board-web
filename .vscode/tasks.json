@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm install (처음 한 번)",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "도커: 프론트 실행",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "problemMatcher": []
+    },
+    {
+      "label": "도커: 프론트 중지",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "K8s: 프론트 배포",
+      "type": "shell",
+      "command": "docker build -t kky-board-web:1.0 . && kubectl apply -f k8s/",
+      "problemMatcher": []
+    }
+  ]
+}

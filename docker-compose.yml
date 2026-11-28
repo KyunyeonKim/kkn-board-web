@@ -1,0 +1,18 @@
+# 프론트 단독 실행 (nginx)
+# 백엔드(ReactCrud)의 compose를 먼저 띄워야 kky-board-net 네트워크와 kky-board-api가 생깁니다.
+name: kky-board-web
+
+services:
+  kky-board-web:
+    build: .
+    image: kky-board-web:1.0
+    environment:
+      BACKEND_URL: http://kky-board-api:8080
+    ports:
+      - "3000:80"
+    networks:
+      - kky-board-net
+
+networks:
+  kky-board-net:
+    external: true

@@ -1,0 +1,7 @@
+node_modules
+build
+.git
+.vscode
+k8s
+docker-compose.yml
+DOCKER_K8S.md
