@@ -3,7 +3,7 @@
 kkn-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 화면을 nginx로 서빙하고,
 `/api` 요청은 백엔드(kkn-board-api)로 전달합니다.
 
-- 백엔드 레포 (아키텍처·로드맵 전체): [kkn-board-api (ReactCrud)](https://github.com/KyunyeonKim/ReactCrud)
+- 백엔드 레포 (아키텍처·로드맵 전체): [kkn-board-api (ReactCrud)](https://github.com/KyunyeonKim/kkn-board-api)
 - 작업 기록: [WORK_LOG.md](WORK_LOG.md)
 
 ## 기술 스택
