@@ -1,9 +1,9 @@
-# kky-board-web
+# kkn-board-web
 
-kky-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 화면을 nginx로 서빙하고,
-`/api` 요청은 백엔드(kky-board-api)로 전달합니다.
+kkn-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 화면을 nginx로 서빙하고,
+`/api` 요청은 백엔드(kkn-board-api)로 전달합니다.
 
-- 백엔드 레포 (아키텍처·로드맵 전체): [kky-board-api (ReactCrud)](https://github.com/KyunyeonKim/ReactCrud)
+- 백엔드 레포 (아키텍처·로드맵 전체): [kkn-board-api (ReactCrud)](https://github.com/KyunyeonKim/ReactCrud)
 - 작업 기록: [WORK_LOG.md](WORK_LOG.md)
 
 ## 기술 스택
@@ -16,9 +16,9 @@ kky-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 �
 
 ## 동작 방식
 ```
-브라우저 → nginx (kky-board-web)
+브라우저 → nginx (kkn-board-web)
              ├─ /        → React 빌드 결과 (새로고침 시 index.html로 대체)
-             └─ /api/*   → BACKEND_URL (기본 http://kky-board-api:8080)
+             └─ /api/*   → BACKEND_URL (기본 http://kkn-board-api:8080)
 ```
 - API는 상대경로(`/api/board`)로 호출합니다. 환경마다 코드를 바꿀 필요가 없습니다.
   - `npm start` 개발 서버: `package.json`의 `proxy`가 `localhost:8080`으로 전달
@@ -32,9 +32,9 @@ kky-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 �
 ├── public/
 ├── Dockerfile              npm run build → nginx 이미지
 ├── nginx.conf.template     정적 서빙 + /api 프록시 (BACKEND_URL 치환)
-├── docker-compose.yml      로컬 실행 (백엔드 compose의 kky-board-net 네트워크에 연결)
+├── docker-compose.yml      로컬 실행 (백엔드 compose의 kkn-board-net 네트워크에 연결)
 ├── k8s/                    Kubernetes 매니페스트 (kustomize base)
-│   ├── 30-kky-board-web.yaml   Deployment + Service(NodePort 30080)
+│   ├── 30-kkn-board-web.yaml   Deployment + Service(NodePort 30080)
 │   └── eks/                    EKS 오버레이: ECR 이미지, / HTTPRoute, 배포 스크립트
 ├── .vscode/                npm start, Chrome 디버그, 태스크
 ├── DOCKER_K8S.md           실행 상세
@@ -43,7 +43,7 @@ kky-board 게시판의 **프론트엔드**입니다. React로 만든 게시판 �
 
 ## 빠른 시작
 ```bash
-# 백엔드(kky-board-api) 레포에서 먼저: docker compose up -d --build
+# 백엔드(kkn-board-api) 레포에서 먼저: docker compose up -d --build
 docker compose up -d --build
 open http://localhost:3000
 ```

@@ -6,13 +6,13 @@ resources:
   - httproute.yaml
   - targetgroupconfig.yaml
 images:
-  - name: kky-board-web
-    newName: REGISTRY/kky-board-web
+  - name: kkn-board-web
+    newName: REGISTRY/kkn-board-web
     newTag: "1.0"
 patches:
   - target:
       kind: Deployment
-      name: kky-board-web
+      name: kkn-board-web
     patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/imagePullPolicy
@@ -20,7 +20,7 @@ patches:
   # EKS에선 Gateway(ALB)가 입구라 NodePort 불필요
   - target:
       kind: Service
-      name: kky-board-web
+      name: kkn-board-web
     patch: |-
       - op: replace
         path: /spec/type

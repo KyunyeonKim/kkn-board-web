@@ -1,12 +1,12 @@
 apiVersion: gateway.k8s.aws/v1
 kind: TargetGroupConfiguration
 metadata:
-  name: kky-board-web
-  namespace: kky-board
+  name: kkn-board-web
+  namespace: kkn-board
 spec:
   targetReference:
     kind: Service
-    name: kky-board-web
+    name: kkn-board-web
   defaultConfiguration:
     targetType: ip
     healthCheckConfig:

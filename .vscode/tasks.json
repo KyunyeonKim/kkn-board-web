@@ -22,7 +22,7 @@
     {
       "label": "K8s: 프론트 배포",
       "type": "shell",
-      "command": "docker build -t kky-board-web:1.0 . && kubectl apply -k k8s/",
+      "command": "docker build -t kkn-board-web:1.0 . && kubectl apply -k k8s/",
       "problemMatcher": []
     },
     {
