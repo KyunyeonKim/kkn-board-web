@@ -8,27 +8,27 @@
       "problemMatcher": []
     },
     {
-      "label": "도커: 프론트 실행",
+      "label": "빌드 결과 확인 (npm run build)",
       "type": "shell",
-      "command": "docker compose up -d --build",
+      "command": "npm run build",
       "problemMatcher": []
     },
     {
-      "label": "도커: 프론트 중지",
+      "label": "AWS: S3 + CloudFront 생성 (요금 발생)",
       "type": "shell",
-      "command": "docker compose down",
+      "command": "./aws/create-frontend.sh",
       "problemMatcher": []
     },
     {
-      "label": "K8s: 프론트 배포",
+      "label": "AWS: 화면 배포 (빌드 → S3 → 캐시 갱신)",
       "type": "shell",
-      "command": "docker build -t kkn-board-web:1.0 . && kubectl apply -k k8s/",
+      "command": "./aws/deploy.sh",
       "problemMatcher": []
     },
     {
-      "label": "EKS: 프론트 배포 (ECR 푸시 + 적용)",
+      "label": "AWS: S3 + CloudFront 삭제",
       "type": "shell",
-      "command": "./k8s/eks/deploy.sh",
+      "command": "./aws/delete-frontend.sh",
       "problemMatcher": []
     }
   ]
