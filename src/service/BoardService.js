@@ -1,7 +1,7 @@
 import axios from "axios";
 
-const BOARD_API_BASE_URL = "http://localhost:8080/api/board";
-const BOARD_API_DELETE_URL = "http://localhost:8080/api/read-board/";
+const BOARD_API_BASE_URL = "/api/board";
+const BOARD_API_DELETE_URL = "/api/read-board/";
 
 class BoardService {
   getBoards() {
