@@ -44,7 +44,7 @@ React(프론트) + Spring Boot(백엔드) 게시판 프로젝트를 Docker / Kub
 
 ### 처음 한 번: 비밀값 파일 만들기
 ```bash
-cd ~/ReactCrud
+cd ~/kkn-board-api
 cp .env.example .env                                                     # Docker Compose / VS Code
 cp config/application.properties.example config/application.properties   # IDE에서 로컬 MySQL로 실행
 cp k8s/db-secret.env.example k8s/db-secret.env                           # Kubernetes
@@ -53,13 +53,13 @@ cp k8s/db-secret.env.example k8s/db-secret.env                           # Kuber
 
 ### 로컬 실행
 ```bash
-cd ~/ReactCrud      && docker compose up -d --build   # Spring + DB
-cd ~/reactcrudpront && npm install && npm start       # 화면 → http://localhost:3000
+cd ~/kkn-board-api      && docker compose up -d --build   # Spring + DB
+cd ~/kkn-board-web && npm install && npm start       # 화면 → http://localhost:3000
 ```
 끄기: 백엔드 폴더에서 `docker compose down` (DB 데이터까지 지우려면 `down -v`)
 
 ### VS Code
-`code ~/ReactCrud/kkn-board.code-workspace` → F5 → "풀스택 실행"
+`code ~/kkn-board-api/kkn-board.code-workspace` → F5 → "풀스택 실행"
 (처음 한 번 Tasks: Run Task → `npm install`)
 
 ### 로컬 Kubernetes / AWS EKS
@@ -75,9 +75,9 @@ AWS 접근은 키 없이 GitHub OIDC · EKS Pod Identity. 자세한 표는 백�
 
 | 파일 | 용도 |
 |---|---|
-| `ReactCrud/.env` | Docker Compose, VS Code 실행용 DB 비밀번호 |
-| `ReactCrud/config/application.properties` | IDE에서 로컬 MySQL 접속 계정 |
-| `ReactCrud/k8s/db-secret.env` | Kubernetes Secret 생성용 |
+| `kkn-board-api/.env` | Docker Compose, VS Code 실행용 DB 비밀번호 |
+| `kkn-board-api/config/application.properties` | IDE에서 로컬 MySQL 접속 계정 |
+| `kkn-board-api/k8s/db-secret.env` | Kubernetes Secret 생성용 |
 
 모두 `.gitignore`에 등록되어 있고, 레포에는 빈 값의 `*.example`만 있습니다.
 
@@ -120,3 +120,4 @@ AWS 접근은 키 없이 GitHub OIDC · EKS Pod Identity. 자세한 표는 백�
 | 2026-12-05 | **도메인별 DB 스키마(멀티테넌트)**: Host → 스키마(`TENANT_MAPPING`), Hibernate SCHEMA 멀티테넌시, 스키마별 Flyway, CloudFront 다중 도메인 + Host 전달. 강의 노트 개념 반영(안티 어피니티 · arm64 선호 · emptyDir) |
 | 2026-12-02 | **운영 구성 세팅**: Actuator·Flyway·graceful shutdown, `k8s/prod`(RDS·External Secrets·HPA·PDB), Terraform(`infra/terraform`), ArgoCD, GitHub Actions OIDC CI/CD. 학습용 `aws/`·`k8s/eks`·프론트 CloudFormation 은 Terraform으로 대체 |
 | 2026-12-02 | **nginx 제거**: 로컬은 `npm start` proxy, AWS 화면은 S3 + CloudFront, `/api`는 CloudFront → ALB Gateway. 프론트 Dockerfile·nginx·compose·K8s 삭제, 백엔드 CORS를 `WebConfig` + `app.cors.allowed-origins`로 이동 |
+| 2026-12-05 | **로컬 폴더 이름 정리**: `~/ReactCrud` → `~/kkn-board-api`, `~/reactcrudpront` → `~/kkn-board-web`. Maven artifactId `boardback` → `kkn-board-api`, npm name `crudproject` → `kkn-board-web` |
