@@ -14,21 +14,9 @@
       "problemMatcher": []
     },
     {
-      "label": "AWS: S3 + CloudFront 생성 (요금 발생)",
-      "type": "shell",
-      "command": "./aws/create-frontend.sh",
-      "problemMatcher": []
-    },
-    {
-      "label": "AWS: 화면 배포 (빌드 → S3 → 캐시 갱신)",
+      "label": "AWS: 수동 배포 (S3_BUCKET·CLOUDFRONT_DISTRIBUTION_ID 필요)",
       "type": "shell",
       "command": "./aws/deploy.sh",
-      "problemMatcher": []
-    },
-    {
-      "label": "AWS: S3 + CloudFront 삭제",
-      "type": "shell",
-      "command": "./aws/delete-frontend.sh",
       "problemMatcher": []
     }
   ]

@@ -1,0 +1,32 @@
+# main 푸시 → 빌드 → S3 업로드 → CloudFront 캐시 갱신
+# AWS 인증: OIDC (액세스 키 없음)
+# 레포 Variables: AWS_ROLE_ARN, S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID (terraform output github_variables)
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "public/**", "package.json", "package-lock.json"]
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-2
+      - run: ./aws/deploy.sh
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}

@@ -1,0 +1,17 @@
+# PR마다: 의존성 설치 + 빌드 확인
+name: ci
+on:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          CI: "false" # CRA는 CI=true면 경고도 실패로 처리
