@@ -20,8 +20,7 @@
 1. [동작 방식](#-동작-방식)
 2. [환경별 구조](#-환경별-구조)
 3. [파일별 책임](#-파일별-책임)
-4. [빠른 시작](#-빠른-시작)
-5. [세팅 계획](#-세팅-계획)
+4. [세팅 계획](#-세팅-계획)
 
 ---
 
@@ -126,21 +125,6 @@ flowchart LR
 | (백엔드 레포) `infra/terraform/frontend.tf` · `waf.tf` | S3 · CloudFront · VPC origin · WAF · 도메인 | 운영 구축 |
 
 </details>
-
----
-
-## 🚀 빠른 시작
-
-```bash
-# 로컬: 백엔드(kkn-board-api)에서 먼저 docker compose up -d --build
-npm install
-npm start          # → http://localhost:3000
-```
-
-**운영 배포는 자동입니다.** `main`에 화면 코드가 머지되면 GitHub Actions(`deploy.yml`)가 빌드 → S3 업로드 → CloudFront 캐시 갱신까지 합니다.
-- AWS 인증: **OIDC** (GitHub에 AWS 키 저장 안 함)
-- 필요한 레포 Variables: `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID` — 백엔드 레포 `infra/terraform`의 `terraform output github_variables` 값
-- S3 · CloudFront · WAF 자체는 백엔드 레포 `infra/terraform`이 만듭니다.
 
 ---
 
