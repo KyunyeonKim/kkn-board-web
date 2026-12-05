@@ -3,6 +3,7 @@
 # 레포 Variables: AWS_ROLE_ARN, S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID (terraform output github_variables)
 name: deploy
 on:
+  workflow_dispatch:   # Actions 탭에서 수동 실행 (최초 배포·재배포)
   push:
     branches: [main]
     paths: ["src/**", "public/**", "package.json", "package-lock.json"]
