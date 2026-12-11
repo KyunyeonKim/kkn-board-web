@@ -1,93 +1,52 @@
 import React, { useEffect, useState } from "react";
-import BoardService from "../service/BoardService";
 import { useNavigate, useParams } from "react-router-dom";
-import "../css/read.css";
+import BoardService from "../service/BoardService";
+import { boardType } from "./boardTypes";
 
-function ReadBoardComponent(props) {
-  const [board, setBoard] = useState({});
+function ReadBoardComponent() {
+  const [board, setBoard] = useState(null);
   const navigate = useNavigate();
-  const { no } = useParams(); // useParams 훅을 사용하여 동적 파라미터 읽기
+  const { no } = useParams();
 
   useEffect(() => {
-    BoardService.getOneBoard(no).then((res) => {
-      setBoard(res.data);
-    });
-  }, [no]); // 동적 파라미터 값이 변경될 때만 useEffect 실행
+    BoardService.getOneBoard(no).then((res) => setBoard(res.data));
+  }, [no]);
 
-  const returnBoardType = (typeNo) => {
-    let type = null;
-    if (typeNo === 1) {
-      type = "자유게시판";
-    } else if (typeNo === 2) {
-      type = "질문과 답변 게시판";
-    } else {
-      type = "타입 미지정";
-    }
-
-    return (
-      <div className="row">
-        <label> Board Type: {type}</label>
-      </div>
-    );
+  const deleteBoard = () => {
+    if (!window.confirm("이 글을 삭제할까요?")) return;
+    BoardService.deleteBoard(no).then(() => navigate("/board"));
   };
 
-  const returnDate = (cTime, uTime) => {
-    return (
-      <div className="row">
-        <label>
-          생성일: [{cTime}] / 최종 수정일: [{uTime}]
-        </label>
-      </div>
-    );
-  };
+  if (!board) {
+    return <p className="py-10 text-center text-slate-400">불러오는 중…</p>;
+  }
 
-  const goToList = () => {
-    navigate("/board"); // useNavigate를 사용하여 페이지 이동
-  };
-
-  const goToEdit = () => {
-    navigate(`/edit/${no}`); // 수정 페이지로 이동
-  };
-
-  const deleteView = () => {
-    BoardService.deleteBoard(no).then((res) => {
-      console.log("delete result => " + JSON.stringify(res));
-      navigate("/board"); // 삭제 후 목록 페이지로 이동
-    });
-  };
+  const t = boardType(board.type);
 
   return (
-    <div>
-      <div className="card col-md-6 offset-md-3">
-        <h3 className="text-center">Read Detail</h3>
-        <div className="card-body">
-          {returnBoardType(board.type)}
-          <div className="row">
-            <label>Title</label>: {board.title}
-          </div>
+    <article className="card mx-auto max-w-2xl">
+      <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${t.badge}`}>{t.label}</span>
+      <h1 className="mt-3 text-2xl font-bold">{board.title}</h1>
 
-          <div className="row">
-            <label>Contents</label>: <br></br>
-            <textarea value={board.contents} readOnly />
-          </div>
+      <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+        <div><dt className="inline">작성자 </dt><dd className="inline">{board.memberNo}</dd></div>
+        {board.createdTime && <div><dt className="inline">작성 </dt><dd className="inline">{board.createdTime}</dd></div>}
+        {board.updatedTime && <div><dt className="inline">수정 </dt><dd className="inline">{board.updatedTime}</dd></div>}
+      </dl>
 
-          <div className="row">
-            <label>MemberNo</label>: {board.memberNo}
-          </div>
+      {/* whitespace-pre-wrap: 입력한 줄바꿈을 그대로 보여 준다 */}
+      <div className="mt-6 min-h-[8rem] whitespace-pre-wrap border-t border-slate-100 pt-6 leading-relaxed">
+        {board.contents}
+      </div>
 
-          {returnDate(board.createdTime, board.updatedTime)}
-          <button className="btn btn-primary" onClick={goToList} style={{ marginLeft: "10px" }}>
-            글 목록으로 이동
-          </button>
-          <button className="btn btn-success" onClick={goToEdit} style={{ marginLeft: "10px" }}>
-            수정
-          </button>
-          <button className="btn btn-danger" onClick={deleteView} style={{ marginLeft: "10px" }}>
-            글 삭제
-          </button>
+      <div className="mt-8 flex justify-between border-t border-slate-100 pt-4">
+        <button className="btn-ghost" onClick={() => navigate("/board")}>목록</button>
+        <div className="flex gap-2">
+          <button className="btn-success" onClick={() => navigate(`/edit/${no}`)}>수정</button>
+          <button className="btn-danger" onClick={deleteBoard}>삭제</button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

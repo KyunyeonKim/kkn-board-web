@@ -1,61 +1,69 @@
 import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import BoardService from "../service/BoardService";
-import { useNavigate } from "react-router-dom";
-import "../css/list.css";
+import { boardType } from "./boardTypes";
 
 function ListBoardComponent() {
   const navigate = useNavigate();
   const [boards, setBoards] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    loadBoards(); // 페이지가 로드될 때 데이터를 로드하기 위해 함수 호출
+    BoardService.getBoards()
+      .then((res) => setBoards(res.data))
+      .catch(() => setError("게시글을 불러오지 못했어요."))
+      .finally(() => setLoading(false));
   }, []);
 
-  const loadBoards = () => {
-    BoardService.getBoards().then((res) => {
-      setBoards(res.data);
-    });
-  };
-
-  const createBoard = () => {
-    navigate("/create-board");
-  };
-
-  const readBoard = (no) => {
-    navigate(`/read-board/${no}`);
-  };
-
   return (
-    <div>
-      <h2 className="text-center">Board List</h2>
-      <div className="row">
-        <button className="btn btn-primary" onClick={createBoard}>
-          글쓰기
-        </button>
+    <section>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold">게시판</h1>
+        <button className="btn-primary" onClick={() => navigate("/create-board")}>글쓰기</button>
       </div>
-      <div className="row">
-        <table className="table table-striped table-bordered">
-          <thead>
+
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table className="min-w-full divide-y divide-slate-200 text-sm">
+          <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
-              <th>글번호</th>
-              <th>타이틀</th>
-              <th>작성자</th>
+              <th className="w-20 px-4 py-3">번호</th>
+              <th className="w-32 px-4 py-3">게시판</th>
+              <th className="px-4 py-3">제목</th>
+              <th className="w-24 px-4 py-3 text-right">작성자</th>
             </tr>
           </thead>
-          <tbody>
-            {boards.map((board) => (
-              <tr key={board.no}>
-                <td>{board.no}</td>
-                <td>
-                  <a onClick={() => readBoard(board.no)}>{board.title}</a>
-                </td>
-                <td>{board.memberNo}</td>
-              </tr>
-            ))}
+          <tbody className="divide-y divide-slate-100">
+            {loading && (
+              <tr><td colSpan={4} className="px-4 py-10 text-center text-slate-400">불러오는 중…</td></tr>
+            )}
+            {error && (
+              <tr><td colSpan={4} className="px-4 py-10 text-center text-rose-600">{error}</td></tr>
+            )}
+            {!loading && !error && boards.length === 0 && (
+              <tr><td colSpan={4} className="px-4 py-10 text-center text-slate-400">아직 글이 없어요. 첫 글을 써 보세요.</td></tr>
+            )}
+            {boards.map((board) => {
+              const t = boardType(board.type);
+              return (
+                <tr key={board.no} className="hover:bg-slate-50">
+                  <td className="px-4 py-3 text-slate-500">{board.no}</td>
+                  <td className="px-4 py-3">
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${t.badge}`}>{t.label}</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Link to={`/read-board/${board.no}`} className="font-medium text-slate-900 hover:text-indigo-600">
+                      {board.title}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-right text-slate-500">{board.memberNo}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }
 
