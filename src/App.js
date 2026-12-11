@@ -1,6 +1,5 @@
-//1 -의존하는 패키지등을 정의한곳이다 react-router-dom과 최상위 컴포넌트 등을 정의했다
+// 최상위 컴포넌트: 헤더 · 본문(라우트) · 푸터 레이아웃
 import React from "react";
-import "./App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import HeaderComponent from "./components/HeaderComponent";
 import FooterComponent from "./components/FooterComponent";
@@ -9,13 +8,13 @@ import CreateBoardComponent from "./components/CreateBoardComponent";
 import ReadBoardComponent from "./components/ReadBoardComponent";
 import EditBoardComponent from "./components/EditBoardComponent";
 
-//2 app()함수에 최상위 컴포넌트들을 정의한다
 function App() {
   return (
-    <div className="App">
-      <Router>
+    <Router>
+      {/* min-h-screen + flex-col: 내용이 짧아도 푸터가 화면 맨 아래에 붙는다 */}
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
         <HeaderComponent />
-        <div className="container">
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
           <Routes>
             <Route path="/" element={<ListBoardComponent />} />
             <Route path="/board" element={<ListBoardComponent />} />
@@ -23,10 +22,10 @@ function App() {
             <Route path="/read-board/:no" element={<ReadBoardComponent />} />
             <Route path="/edit/:no" element={<EditBoardComponent />} />
           </Routes>
-        </div>
+        </main>
         <FooterComponent />
-      </Router>
-    </div>
+      </div>
+    </Router>
   );
 }
 
